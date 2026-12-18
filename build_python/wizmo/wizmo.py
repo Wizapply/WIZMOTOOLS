@@ -75,6 +75,7 @@ class wizmoDevice(IntEnum):
     ANTSEAT = 4
     SIMVRMASSIVE_KV = 5
     SIMVRMASSIVE500_KV = 6
+    SIMVRMASSIVE100_KV = 7
 
     SIMVR_KDIVE2_OEM = 100
     SIMVR_KICKBOARD_KV_OEM = 101
@@ -198,7 +199,12 @@ class wizmo():
                 libname = 'wizmo32.dll'
         else:
             if arch_isARM:
-                libname = 'libwizmoRPi64.so' if arch_is64bit else 'libwizmoRPi32.so'
+                # 32bit ARM (libwizmoRPi32.so) は廃止。64bit OS の Python のみ対応
+                if not arch_is64bit:
+                    raise WizmoLibraryLoadError(
+                        "WIZMO Load Library Error: 32-bit ARM is no longer supported. "
+                        "Use a 64-bit OS and 64-bit Python.")
+                libname = 'libwizmoRPi64.so'
             else:
                 libname = 'libwizmo.so' if arch_is64bit else 'libwizmo32.so'
 
