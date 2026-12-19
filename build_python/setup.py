@@ -5,7 +5,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='wizmo',
-    version='4.62',
+    version='5.03',
     license='MIT License',
     description='WIZMO-TOOLS Python Modules',
     
